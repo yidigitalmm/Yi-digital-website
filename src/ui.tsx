@@ -21,6 +21,7 @@ import { FaLinkedinIn } from "react-icons/fa";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { copy, type Locale } from "./content";
 import { localize, translate, type CopySection } from "./i18n";
+import { localizePath } from "./routeLocale";
 
 export type Theme = "light" | "dark";
 
@@ -90,12 +91,14 @@ export function ButtonLink({ children, to = "/contact", tone = "ink" }: { childr
   );
 }
 
-export function Header({ locale, theme, onLocale, onTheme }: { locale: Locale; theme: Theme; onLocale: () => void; onTheme: () => void }) {
+export function Header({ locale, theme, onTheme }: { locale: Locale; theme: Theme; onTheme: () => void }) {
   const [open, setOpen] = useState(false);
   const navigation = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const location = useLocation();
+  const [mounted, setMounted] = useState(false);
 
+  useEffect(() => setMounted(true), []);
   useEffect(() => setOpen(false), [location.key]);
 
   useEffect(() => {
@@ -136,9 +139,9 @@ export function Header({ locale, theme, onLocale, onTheme }: { locale: Locale; t
         ))}
       </nav>
       <div className="header-controls">
-        <button className="text-control" aria-label={copy[locale].global.language} onClick={onLocale} type="button">
+        <a className="text-control" aria-label={copy[locale].global.language} href={`${localizePath(location.pathname, locale === "en" ? "my" : "en")}${mounted ? location.search + location.hash : ""}`}>
           {locale === "en" ? "မြန်မာ" : "EN"}
-        </button>
+        </a>
         <button className="round-control" aria-label={translate(locale, "global", theme === "light" ? "Switch to dark mode" : "Switch to light mode")} onClick={onTheme} type="button">
           {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
         </button>

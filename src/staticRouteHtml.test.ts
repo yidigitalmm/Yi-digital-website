@@ -15,6 +15,11 @@ describe("crawler-visible route HTML", () => {
     expect(doc.querySelector('meta[property="og:title"]')?.getAttribute("content")).toBe(meta.title);
     expect(doc.querySelector('meta[property="og:image"]')?.getAttribute("content")).toBe(absoluteImageUrl(meta.image));
     expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(meta.canonical);
+    for (const { language, url } of meta.alternates) {
+      expect(doc.querySelector(`link[rel="alternate"][hreflang="${language}"]`)?.getAttribute("href")).toBe(url);
+      expect(publicRoutes).toContain(new URL(url).pathname);
+    }
+    expect(doc.documentElement.lang).toBe(path === "/my" || path.startsWith("/my/") ? "my" : "en");
     expect(doc.querySelector('script[type="module"]')).not.toBeNull();
   });
   it("keeps error pages out of the index without a misleading canonical", () => {

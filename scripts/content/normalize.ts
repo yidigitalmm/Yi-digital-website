@@ -36,7 +36,7 @@ function work(doc: RecordValue, locale: "en" | "my"): WorkItem {
   if (!t) throw new Error("Project needs English text");
   const url = doc.url || undefined;
   if (url && !/^https?:\/\//.test(url)) throw new Error("Project URL must use HTTP or HTTPS");
-  return { title: required(t.title, "project name"), type: required(t.type, "business type"), summary: required(t.summary, "project summary"),
+  return { id: doc.id, ...(doc.hidden === true ? { hidden: true } : {}), title: required(t.title, "project name"), type: required(t.type, "business type"), summary: required(t.summary, "project summary"),
     packageName: required(t.packageName, "package"), outcome: required(t.outcome, "outcome"),
     addons: list(t.addons), delivered: list(t.delivered), image: imageUrl(doc.image),
     websitePreview: doc.websitePreview === true, scrollImage: doc.scrollImage ? imageUrl(doc.scrollImage) : undefined, url };

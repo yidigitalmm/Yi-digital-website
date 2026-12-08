@@ -194,7 +194,7 @@ main > .page-hero:nth-of-type(even)::after {
 .primary-nav a.active::after { background: var(--gold); content: ""; display: block; height: 1px; margin-top: 8px; width: 100%; }
 .header-controls { align-items: center; display: flex; gap: 11px; justify-content: flex-end; }
 .text-control, .round-control, .menu-control { background: transparent; border: 0; color: var(--ink); cursor: pointer; }
-.text-control { font-size: .76rem; min-width: 44px; padding: 10px; white-space: nowrap; }
+.text-control { display: inline-grid; place-items: center; font-size: .76rem; min-width: 44px; padding: 10px; white-space: nowrap; }
 .round-control, .menu-control { align-items: center; border: 1px solid var(--line); border-radius: 50%; display: inline-flex; height: 40px; justify-content: center; width: 40px; }
 .menu-control { display: none; }
 
@@ -540,6 +540,11 @@ main > .page-hero:nth-of-type(even)::after {
 .journal-article-heading small { color: var(--gold); font-size: .68rem; font-weight: 800; letter-spacing: .04em; margin-top: 15px; text-transform: uppercase; }
 .journal-article-layout { display: grid; gap: clamp(50px, 7vw, 100px); grid-template-columns: minmax(0, 1fr) 320px; margin: 0 auto; max-width: 1180px; padding: 100px 44px 120px; }
 .journal-article-body { min-width: 0; }
+.case-study-hero > img { align-self: center; border: 1px solid var(--line); height: auto; max-height: none; }
+.case-study-body { max-width: 850px; }
+.work-cta-text { border-top: 1px solid var(--line); }
+.work-cta-text h2 { margin: 0 0 16px; }
+.work-cta-text a { display: inline-flex; align-items: center; gap: 8px; text-decoration: underline; text-underline-offset: .2em; }
 .article-lead { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.18; margin: 0 0 70px; }
 .journal-article-body > section:not(.article-checklist) { margin-bottom: 64px; }
 .journal-article-body h2 { font-family: var(--display); font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 400; line-height: 1.08; margin: 0 0 22px; }
@@ -822,6 +827,7 @@ main > .page-hero:nth-of-type(even)::after {
   .journal-article-heading { padding: 60px 24px; }
   .article-breadcrumb { margin-bottom: 36px; }
   .journal-article-hero > img { height: 360px; }
+  .case-study-hero > img { height: auto; }
   .journal-article-layout { gap: 55px; padding: 70px 24px 85px; }
   .article-aside { position: static; }
   .journal-quote { display: block; }

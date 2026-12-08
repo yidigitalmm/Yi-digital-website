@@ -12,13 +12,12 @@
     "packageName": "Basic Online",
     "outcome": "A clearer, more consistent journey from discovering the hotel to making contact.",
     "addons": [
-      "Connected Presence",
-      "Website content planning"
+      "Google & social profiles"
     ],
     "delivered": [
-      "Accommodation-led website",
+      "Hotel website with accommodation details",
       "Google Business Profile",
-      "Guest enquiry flow"
+      "Guest enquiry options"
     ]
   },
   "my": {
@@ -28,13 +27,12 @@
     "packageName": "Basic Online",
     "outcome": "ဟိုတယ်ကို ရှာတွေ့ခြင်းမှ ဆက်သွယ်ခြင်းအထိ ပိုမိုရှင်းလင်းပြီး တစ်သမတ်တည်းရှိသော ခရီးစဉ်။",
     "addons": [
-      "ချိတ်ဆက်ထားသော အွန်လိုင်းပုံရိပ်",
-      "ဝဘ်ဆိုက်အကြောင်းအရာ စီစဉ်ခြင်း"
+      "Google နှင့် လူမှုကွန်ရက် ပရိုဖိုင်များ"
     ],
     "delivered": [
-      "တည်းခိုဝန်ဆောင်မှုဦးစားပေး ဝဘ်ဆိုက်",
+      "တည်းခိုဝန်ဆောင်မှု အသေးစိတ်ပါဝင်သည့် ဟိုတယ် ဝဘ်ဆိုက်",
       "Google လုပ်ငန်းပရိုဖိုင်",
-      "ဧည့်သည် စုံစမ်းဆက်သွယ်မှု လမ်းကြောင်း"
+      "ဧည့်သည်များ ဆက်သွယ်မေးမြန်းနိုင်မည့် နည်းလမ်းများ"
     ]
   }
 }

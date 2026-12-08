@@ -192,10 +192,10 @@ export function ServicesHero({ locale }: { locale: Locale }) {
 }
 
 const perspectiveProjects = [
-  ["Customizable", "Procurement service presence", images.contactPlanning, 30],
-  ["Sein Htan Pin", "Exporter company profile", getMedia("projectExporter", "/images/projects/sein-htan-pin-preview.webp"), 20],
-  ["The Peak", "Menu and contact presence", getMedia("projectRestaurant", "/images/projects/the-peak-preview.webp"), 10],
-  ["Taunggyi Hotel", "Hotel presence and guest enquiries", getMedia("projectHotel", "/images/projects/taunggyi-hotel-preview.webp"), 0],
+  ["Customizable", "Procurement service presence", images.contactPlanning, 30, "1"],
+  ["Sein Htan Pin", "Exporter company profile", getMedia("projectExporter", "/images/projects/sein-htan-pin-preview.webp"), 20, "2"],
+  ["The Peak", "Menu and contact presence", getMedia("projectRestaurant", "/images/projects/the-peak-preview.webp"), 10, "3"],
+  ["Taunggyi Hotel", "Hotel presence and guest enquiries", getMedia("projectHotel", "/images/projects/taunggyi-hotel-preview.webp"), 0, "4"],
   ["In progress", "The next project is taking shape", getMedia("projectInProgress", "/images/projects/in-progress-card.png"), -10],
   ["More coming soon", "New work will appear here", getMedia("projectComingSoon", "/images/projects/more-coming-soon-card.png"), -20],
 ] as const;
@@ -204,12 +204,16 @@ export function PerspectiveProjectDeck({ locale }: { locale: Locale }) {
   const [activeCard, setActiveCard] = useState<number | null>(null);
   const c = copy[locale].home;
   const projects = getWork(locale);
+  const cards = perspectiveProjects.flatMap(([name, , image, y, id], copyIndex) => {
+    const project = id ? projects.find(item => item.id === id) : undefined;
+    return id && !project ? [] : [{ name, image, y, project, label: c.projects[copyIndex] }];
+  });
 
   return (
     <div className="perspective-stage">
       <div className="perspective-deck" aria-label={c.projectStackLabel}>
-        {perspectiveProjects.map(([name, title, image, y], index) => {
-          const url = index < 4 ? projects[index]?.url : undefined;
+        {cards.map(({ name, image, y, project, label }, index) => {
+          const url = project?.url;
           const CardControl = url ? "a" : "button";
           return (
           <article
@@ -231,7 +235,7 @@ export function PerspectiveProjectDeck({ locale }: { locale: Locale }) {
                 if (event.currentTarget.matches(":focus-visible") && !window.matchMedia?.("(hover: none) and (pointer: coarse)").matches) setActiveCard(index);
               }}
               aria-expanded={activeCard === index}
-              aria-label={`${c.viewProject} ${c.projects[index][0]}: ${c.projects[index][1]}`}
+              aria-label={`${c.viewProject} ${label[0]}: ${label[1]}`}
               onClick={(event) => {
                 const usesTouchInteraction = typeof window.matchMedia === "function"
                   && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
@@ -244,7 +248,7 @@ export function PerspectiveProjectDeck({ locale }: { locale: Locale }) {
             >
               <img {...optimizedImage(image)} sizes="(max-width: 600px) 265px, 365px" loading="lazy" decoding="async" alt="" />
             </CardControl>
-            {index < 4 ? <span><strong>{c.projects[index][0]}</strong><small>{c.projects[index][1]}</small></span> : null}
+            {project ? <span><strong>{label[0]}</strong><small>{label[1]}</small></span> : null}
           </article>
         ); })}
       </div>

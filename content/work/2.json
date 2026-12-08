@@ -12,12 +12,13 @@
     "packageName": "Hybrid",
     "outcome": "A credible digital reference for buyers and potential business partners.",
     "addons": [
-      "Connected Presence"
+      "Google & social profiles"
     ],
     "delivered": [
       "Company profile website",
-      "Product and export overview",
-      "Trade enquiry details"
+      "Product catalog with Black Matpe specifications",
+      "Processing and export overview",
+      "Trade enquiries by phone and email"
     ]
   },
   "my": {
@@ -27,12 +28,13 @@
     "packageName": "Hybrid",
     "outcome": "ဝယ်ယူသူများနှင့် အလားအလာရှိသော စီးပွားဖက်များအတွက် ယုံကြည်ရသော ဒစ်ဂျစ်တယ်အကိုးအကား။",
     "addons": [
-      "ချိတ်ဆက်ထားသော အွန်လိုင်းပုံရိပ်"
+      "Google နှင့် လူမှုကွန်ရက် ပရိုဖိုင်များ"
     ],
     "delivered": [
-      "ကုမ္ပဏီပရိုဖိုင် ဝဘ်ဆိုက်",
-      "ထုတ်ကုန်နှင့် ပို့ကုန် အကျဉ်းချုပ်",
-      "ကုန်သွယ်ရေး စုံစမ်းရန် အချက်အလက်"
+      "ကုမ္ပဏီမိတ်ဆက် ဝဘ်ဆိုက်",
+      "မတ်ပဲ အသေးစိတ်အချက်အလက် ပါဝင်သည့် ထုတ်ကုန်စာရင်း",
+      "ပြုပြင်သန့်စင်မှုနှင့် ပို့ကုန်လုပ်ငန်း မိတ်ဆက်",
+      "ဖုန်းနှင့် အီးမေးလ်ဖြင့် ကုန်သွယ်ရေးဆိုင်ရာ မေးမြန်းနိုင်မှု"
     ]
   }
 }

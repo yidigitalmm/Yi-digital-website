@@ -4,7 +4,7 @@ import { ServicePackages } from "./ServicePackages";
 import { serviceOffering } from "./serviceOffering";
 import { optimizedImage } from "./optimizedImages";
 import { business, interfaceText } from "./cms/siteContent";
-import { type FormEvent, lazy, Suspense, useEffect, useRef, useState } from "react";
+import { type ComponentType, type FormEvent, lazy, Suspense, useEffect, useRef, useState } from "react";
 import { PageMetadata } from "./PageMetadata";
 import { ContactVerification } from "./ContactVerification";
 import {
@@ -45,6 +45,7 @@ import {
   topicItems,
 } from "./ui";
 import { HeroVisual, PerspectiveProjectDeck, ServicesHero } from "./visuals";
+import { exporterCasePath, exporterCaseStudy } from "./caseStudy";
 
 function HomePage({ locale }: { locale: Locale }) {
   const c = copy[locale].home;
@@ -111,6 +112,7 @@ function ServicesPage({ locale }: { locale: Locale }) {
     <>
       <ServicesHero locale={locale} />
       <ServicePackages locale={locale} />
+      <section className="section work-cta-text"><h2>{locale === "my" ? "ဖန်တီးခဲ့သည့် ဝဘ်ဆိုက် နမူနာ" : "See how we built a website for a Myanmar exporter"}</h2><Link to={exporterCasePath}>{exporterCaseStudy(locale).link} <ArrowRight size={15} /></Link></section>
       <Process locale={locale} section="services" title="How we work together." />
       <section className="assurance-band"><p>{t("What every engagement includes")}</p>{localizedAssurances.map(([Icon, label, body]) => <div key={label}><Icon /><h3>{label}</h3><span>{body}</span></div>)}</section>
       <Faq
@@ -192,6 +194,7 @@ function JournalArticlePage({ locale }: { locale: Locale }) {
           <h2>{t("Turn the ideas into a practical next step.")}</h2>
           <p>{t("We can review what your business already has, identify what matters most, and build a focused online foundation.")}</p>
           <ButtonLink tone="outline">{copy[locale].global.consultation}</ButtonLink>
+          {article.slug === "website-as-calm-salesperson" && <Link className="back-to-journal" to={exporterCasePath}>{exporterCaseStudy(locale).link} <ArrowRight size={14} /></Link>}
           <Link className="back-to-journal" to="/journal"><ArrowRight size={14} /> {t("Back to all journal articles")}</Link>
         </aside>
       </div>
@@ -228,11 +231,32 @@ function OurWorkPage({ locale }: { locale: Locale }) {
   const localizedWork = getWork(locale);
   return (
     <>
-      <section className="section project-showcase"><SectionTitle as="h1" eyebrow={t("Selected projects")} title={t("What each customer chose—and what it made possible.")} body={t("Explore the packages and add-ons selected for each project. Performance figures remain private.")} /><div className="project-case-list">{localizedWork.map((project, index) => <article className={index === 0 ? "project-case project-case-featured" : "project-case"} key={project.title}><div className={project.websitePreview ? "project-case-media is-website-preview" : "project-case-media"}><ProjectPreview websitePreview={project.websitePreview} image={project.scrollImage ?? project.image} alt={`${project.title} ${t("scrolling website preview")}`} hint={t("Scroll to explore website")} mobileLabel={t("View full website")} url={project.url} /></div><div className="project-case-story"><p className="eyebrow">{project.type}</p><h2>{project.title}</h2><p>{project.summary}</p><div className="project-package"><span>{t("Package selected")}</span><strong>{project.packageName}</strong><Link to="/services">{t("View package")} <ArrowRight size={14} /></Link></div><div className="project-detail-grid"><div><h3>{t("Add-ons & extras")}</h3><ul className="addon-tags">{project.addons.map((addon) => <li key={addon}><Sparkles size={13} />{addon}</li>)}</ul></div><div><h3>{t("What we delivered")}</h3><ul className="delivery-list">{project.delivered.map((item) => <li key={item}><Check size={14} />{item}</li>)}</ul></div></div><div className="project-outcome"><span>{t("Project outcome")}</span><p>{project.outcome}</p></div>{project.url ? <a className="project-live-link" href={project.url} target="_blank" rel="noreferrer">{t("Visit live website")}<ExternalLink size={15} /></a> : null}</div></article>)}</div></section>
+      <section className="section project-showcase"><SectionTitle as="h1" eyebrow={t("Selected projects")} title={t("What each customer chose—and what it made possible.")} body={t("Explore the packages and add-ons selected for each project. Performance figures remain private.")} /><div className="project-case-list">{localizedWork.map((project, index) => <article className={index === 0 ? "project-case project-case-featured" : "project-case"} key={project.title}><div className={project.websitePreview ? "project-case-media is-website-preview" : "project-case-media"}><ProjectPreview websitePreview={project.websitePreview} image={project.scrollImage ?? project.image} alt={`${project.title} ${t("scrolling website preview")}`} hint={t("Scroll to explore website")} mobileLabel={t("View full website")} url={project.url} /></div><div className="project-case-story"><p className="eyebrow">{project.type}</p><h2>{project.title}</h2><p>{project.summary}</p><div className="project-package"><span>{t("Package selected")}</span><strong>{project.packageName}</strong><Link to="/services">{t("View package")} <ArrowRight size={14} /></Link></div><div className="project-detail-grid"><div><h3>{t("Add-ons & extras")}</h3><ul className="addon-tags">{project.addons.map((addon) => <li key={addon}><Sparkles size={13} />{addon}</li>)}</ul></div><div><h3>{t("What we delivered")}</h3><ul className="delivery-list">{project.delivered.map((item) => <li key={item}><Check size={14} />{item}</li>)}</ul></div></div><div className="project-outcome"><span>{t("Project outcome")}</span><p>{project.outcome}</p></div>{project.id === "2" && <p><Link to={exporterCasePath}>{exporterCaseStudy(locale).link} <ArrowRight size={15} /></Link></p>}{project.url ? <a className="project-live-link" href={project.url} target="_blank" rel="noreferrer">{t("Visit live website")}<ExternalLink size={15} /></a> : null}</div></article>)}</div></section>
       <section className="package-reference"><div><p className="eyebrow">{t("The right scope, visibly explained")}</p><h2>{t("Every project starts with a package. Add-ons make it fit.")}</h2></div><div><p>{t("The package sets the website’s core structure, support, and capability. Add-ons cover the extra content, languages, connected presence, or custom touches the customer needs.")}</p><ButtonLink tone="gold" to="/services#package-comparison">{t("Compare packages and add-ons")}</ButtonLink></div></section>
       <section className="work-cta"><img src={images.contactPlanning} alt={t("Planning a new online project")} /><div><p className="eyebrow">{t("Your project")}</p><h2>{t("Let’s build the next one together.")}</h2><p>{t("Tell us what your business needs. We’ll recommend a focused foundation and a clear path from idea to launch.")}</p><ButtonLink tone="outline">{copy[locale].global.consultation}</ButtonLink></div></section>
     </>
   );
+}
+
+function ExporterCaseStudyPage({ locale }: { locale: Locale }) {
+  const study = exporterCaseStudy(locale);
+  return <article className="journal-article">
+    <header className="journal-article-hero case-study-hero">
+      <div className="journal-article-heading">
+        <Link className="article-breadcrumb" to="/our-work">{study.back} <ArrowRight size={15} /></Link>
+        <h1>{study.heading}</h1>
+        <p className="journal-article-summary">{study.description}</p>
+      </div>
+      <img src={study.heroImage} alt={study.imageAlt} width={1440} height={820} />
+    </header>
+    <div className="section journal-article-body case-study-body">
+      {study.sections.map(([heading, body]) => <section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}
+      <div className="button-row">
+        {study.project?.url && <a className="button button-outline" href={study.project.url}>{study.visit} <ExternalLink size={15} /></a>}
+        <ButtonLink to="/services#packages">{study.services}</ButtonLink>
+      </div>
+    </div>
+  </article>;
 }
 
 function Faq({ title, questions, answers }: { title: string; questions: string[]; answers?: string[] }) {
@@ -244,7 +268,9 @@ function ContactPage({ locale }: { locale: Locale }) {
   const [searchParams] = useSearchParams();
   const requestedPackage = searchParams.get("package");
   const offeredPackages = serviceOffering("en").options;
-  const selectedPackage = requestedPackage && offeredPackages.some((pkg) => pkg.name === requestedPackage) ? requestedPackage : "";
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const selectedPackage = mounted && requestedPackage && offeredPackages.some((pkg) => pkg.name === requestedPackage) ? requestedPackage : "";
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [token, setToken] = useState("");
   const [verificationError, setVerificationError] = useState(false);
@@ -365,7 +391,7 @@ function NotFoundPage({ locale }: { locale: Locale }) {
   </section>;
 }
 
-export function PageRoutes({ locale }: { locale: Locale }) {
+export function PageRoutes({ locale, MotionPage = AnimationShowcasePage }: { locale: Locale; MotionPage?: ComponentType<{ locale: Locale }> }) {
   const location = useLocation();
   const main = useRef<HTMLElement>(null);
   useEntryAnimations(main, location.pathname);
@@ -376,10 +402,11 @@ export function PageRoutes({ locale }: { locale: Locale }) {
       <Routes location={location}>
         <Route path="/" element={<HomePage locale={locale} />} />
         <Route path="/services" element={<ServicesPage locale={locale} />} />
-        <Route path="/motion" element={<Suspense fallback={<section className="section" role="status">{interfaceText(locale, "Loading animation…")}</section>}><AnimationShowcasePage locale={locale} /></Suspense>} />
+        <Route path="/motion" element={<Suspense fallback={<section className="section" role="status">{interfaceText(locale, "Loading animation…")}</section>}><MotionPage locale={locale} /></Suspense>} />
         <Route path="/journal" element={<JournalPage locale={locale} />} />
         <Route path="/journal/:slug" element={<JournalArticlePage locale={locale} />} />
         <Route path="/our-work" element={<OurWorkPage locale={locale} />} />
+        <Route path={exporterCasePath} element={<ExporterCaseStudyPage locale={locale} />} />
         <Route path="/previous-work" element={<Navigate replace to="/our-work" />} />
         <Route path="/contact" element={<ContactPage locale={locale} />} />
         <Route path="*" element={<NotFoundPage locale={locale} />} />

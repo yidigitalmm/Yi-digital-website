@@ -168,13 +168,13 @@ export const copy = {
       "consultationBody": "We will handle the details so you can focus on what you do best.",
       "hero": "Can customers find you?",
       "heroAccent": "Show up where they’re looking.",
-      "heroBody": "A refined online setup service for businesses that want their website, domain, email, Google presence, analytics, and launch foundation handled with care."
+      "heroBody": "We design websites for businesses across Myanmar and take care of the details, from your domain and business email to your Google Business Profile, analytics, and launch."
     },
     "services": {
       "text": {
         "Services": "Services",
         "What’s behind a successful business?": "What’s behind a successful business?",
-        "Customers see a thriving business. Behind it is a connected online presence built to help them find, trust, and choose it.": "Customers see a thriving business. Behind it is a connected online presence built to help them find, trust, and choose it.",
+        "Customers see a thriving business. Behind it is a connected online presence built to help them find, trust, and choose it.": "Customers see a thriving business. Behind it is an online presence that helps them find, trust, and choose it. Explore our website design packages and pricing for businesses across Myanmar.",
         "Part of the LILY & CO. flower shop remains visible as the connected online presence is revealed beside it": "Part of the LILY & CO. flower shop remains visible as the connected online presence is revealed beside it",
         "What customers see": "What customers see",
         "What makes it work": "What makes it work",
@@ -791,13 +791,13 @@ export const copy = {
       "consultationBody": "သင်အကောင်းဆုံး လုပ်ဆောင်နိုင်သည့် လုပ်ငန်းပိုင်းကို အာရုံစိုက်နိုင်ရန် ကျန်အသေးစိတ်အချက်များကို ကျွန်ုပ်တို့ တာဝန်ယူပါမည်။",
       "hero": "သင့်လုပ်ငန်းကို ရှာတွေ့နိုင်ပါသလား?",
       "heroAccent": "ဖောက်သည်များ ရှာဖွေနေသည့် နေရာတွင် သင့်လုပ်ငန်းကို တွေ့မြင်နိုင်ပါစေ။",
-      "heroBody": "ဝဘ်ဆိုက်၊ ဒိုမိန်း၊ အီးမေးလ်၊ Google လုပ်ငန်းပရိုဖိုင်၊ အချက်အလက်ဆန်းစစ်မှုနှင့် စတင်မိတ်ဆက်ခြင်းအတွက် လိုအပ်သမျှကို စနစ်တကျ ဂရုတစိုက် တည်ဆောက်ပေးသည့် ဝန်ဆောင်မှုဖြစ်ပါသည်။"
+      "heroBody": "မြန်မာနိုင်ငံတစ်ဝန်းရှိ လုပ်ငန်းများအတွက် ဝဘ်ဆိုက်ဒီဇိုင်း ရေးဆွဲပေးပါသည်။ ဒိုမိန်း၊ လုပ်ငန်းသုံးအီးမေးလ်၊ Google လုပ်ငန်းပရိုဖိုင်၊ ဝဘ်ဆိုက်အသုံးပြုမှု စာရင်းအင်းနှင့် ဝဘ်ဆိုက် စတင်လွှင့်တင်ခြင်းတို့ကိုလည်း တာဝန်ယူ ဆောင်ရွက်ပေးပါသည်။"
     },
     "services": {
       "text": {
         "Services": "ဝန်ဆောင်မှုများ",
         "What’s behind a successful business?": "အောင်မြင်သောလုပ်ငန်းတစ်ခု၏နောက် ကွယ်တွင်ဘာတွေရှိသလဲ?",
-        "Customers see a thriving business. Behind it is a connected online presence built to help them find, trust, and choose it.": "ဖောက်သည်များ မြင်ရသည်မှာ တိုးတက်နေသော လုပ်ငန်းတစ်ခုဖြစ်ပြီး နောက်ကွယ်တွင် ရှာတွေ့ရန်၊ ယုံကြည်ရန်နှင့် ရွေးချယ်ရန် ကူညီပေးသော ချိတ်ဆက်ထားသည့် အွန်လိုင်းစနစ်ရှိပါသည်။",
+        "Customers see a thriving business. Behind it is a connected online presence built to help them find, trust, and choose it.": "ဖောက်သည်များ မြင်တွေ့ရသည်မှာ တိုးတက်နေသော လုပ်ငန်းတစ်ခုဖြစ်သည်။ နောက်ကွယ်တွင် ထိုလုပ်ငန်းကို ရှာတွေ့ရန်၊ ယုံကြည်ရန်နှင့် ရွေးချယ်ရန် ကူညီပေးသည့် အွန်လိုင်းပုံရိပ် ရှိပါသည်။ မြန်မာနိုင်ငံရှိ လုပ်ငန်းများအတွက် ကျွန်ုပ်တို့၏ ဝဘ်ဆိုက်ဒီဇိုင်း ပက်ကေ့ချ်များနှင့် ဈေးနှုန်းများကို လေ့လာနိုင်ပါသည်။",
         "Part of the LILY & CO. flower shop remains visible as the connected online presence is revealed beside it": "LILY & CO. ပန်းဆိုင်နှင့်အတူ ၎င်း၏ ချိတ်ဆက်ထားသော အွန်လိုင်းပုံရိပ်ကို ပြသထားသည်",
         "What customers see": "ဖောက်သည်များ မြင်ရသည့်အရာ",
         "What makes it work": "အလုပ်ဖြစ်စေသည့် နောက်ကွယ်စနစ်",
@@ -1174,6 +1174,16 @@ export const copy = {
         "Customer names and performance figures remain private; the approved project scope is shown here as a practical reference.": "ဖောက်သည်အမည်နှင့် စွမ်းဆောင်ရည်ကိန်းဂဏန်းများကို လျှို့ဝှက်ထားပြီး အတည်ပြုထားသော ပရောဂျက်နယ်ပယ်ကိုသာ လက်တွေ့နမူနာအဖြစ် ဖော်ပြထားပါသည်။",
         "Explore the packages and add-ons selected for each project. Performance figures remain private.": "ပရောဂျက်တစ်ခုချင်းစီအတွက် ရွေးချယ်ထားသော ပက်ကေ့ချ်များနှင့် ထပ်တိုးဝန်ဆောင်မှုများကို လေ့လာပါ။ စွမ်းဆောင်ရည်ကိန်းဂဏန်းများကို လျှို့ဝှက်ထားပါသည်။",
         "Package selected": "ရွေးချယ်ခဲ့သော ပက်ကေ့ချ်",
+        "Google & social profiles": "Google နှင့် လူမှုကွန်ရက် ပရိုဖိုင်များ",
+        "Product catalog with Black Matpe specifications": "မတ်ပဲ အသေးစိတ်အချက်အလက် ပါဝင်သည့် ထုတ်ကုန်စာရင်း",
+        "Processing and export overview": "ပြုပြင်သန့်စင်မှုနှင့် ပို့ကုန်လုပ်ငန်း မိတ်ဆက်",
+        "Trade enquiries by phone and email": "ဖုန်းနှင့် အီးမေးလ်ဖြင့် ကုန်သွယ်ရေးဆိုင်ရာ မေးမြန်းနိုင်မှု",
+        "Content-editing CMS (not layout)": "အကြောင်းအရာပြင်ဆင်ရန် CMS (layout မပါ)",
+        "Mobile-friendly restaurant website": "ဖုန်းနှင့်ကိုက်ညီသည့် စားသောက်ဆိုင် ဝဘ်ဆိုက်",
+        "Editable online menu": "ပြင်ဆင်နိုင်သည့် အွန်လိုင်းမီနူး",
+        "Google Maps directions and contact links": "Google Maps လမ်းညွှန်နှင့် ဆက်သွယ်ရန် လင့်ခ်များ",
+        "Hotel website with accommodation details": "တည်းခိုဝန်ဆောင်မှု အသေးစိတ်ပါဝင်သည့် ဟိုတယ် ဝဘ်ဆိုက်",
+        "Guest enquiry options": "ဧည့်သည်များ ဆက်သွယ်မေးမြန်းနိုင်မည့် နည်းလမ်းများ",
         "View package": "ပက်ကေ့ချ် ကြည့်ရန်",
         "Add-ons & extras": "ထပ်တိုးနှင့် အပိုဝန်ဆောင်မှုများ",
         "What we delivered": "ဆောင်ရွက်ပေးခဲ့သည့်အရာများ",

@@ -691,6 +691,8 @@
   "work": [
     {
       "en": {
+        "id": "1",
+        "hidden": true,
         "title": "Customizable",
         "type": "Procurement Service",
         "summary": "A structured service presence that explains the procurement offer, working process, and route for tailored enquiries.",
@@ -709,6 +711,8 @@
         "websitePreview": false
       },
       "my": {
+        "id": "1",
+        "hidden": true,
         "title": "Customizable",
         "type": "ဝယ်ယူဖြည့်ဆည်းရေး ဝန်ဆောင်မှု",
         "summary": "ဝယ်ယူဖြည့်ဆည်းရေး ဝန်ဆောင်မှု၊ လုပ်ငန်းစဉ်နှင့် စိတ်ကြိုက်စုံစမ်းရန်လမ်းကြောင်းကို ရှင်းပြသည့် စနစ်တကျဖွဲ့စည်းထားသော အွန်လိုင်းပုံရိပ်။",
@@ -729,18 +733,20 @@
     },
     {
       "en": {
+        "id": "2",
         "title": "Sein Htan Pin",
         "type": "Bean Exporter",
         "summary": "A professional company presence that introduces the exporter, communicates its products, and gives trade partners a clear route to enquire.",
         "packageName": "Hybrid",
         "outcome": "A credible digital reference for buyers and potential business partners.",
         "addons": [
-          "Connected Presence"
+          "Google & social profiles"
         ],
         "delivered": [
           "Company profile website",
-          "Product and export overview",
-          "Trade enquiry details"
+          "Product catalog with Black Matpe specifications",
+          "Processing and export overview",
+          "Trade enquiries by phone and email"
         ],
         "image": "/uploads/27248f48390fdbbb53e306e7d52f0fbc10ef6cab-1440x8956.webp",
         "websitePreview": true,
@@ -748,18 +754,20 @@
         "url": "https://seinhtanpin.com/"
       },
       "my": {
+        "id": "2",
         "title": "Sein Htan Pin",
         "type": "ပဲမျိုးစုံ ပို့ကုန်လုပ်ငန်း",
         "summary": "ပို့ကုန်လုပ်ငန်းနှင့် ထုတ်ကုန်များကို မိတ်ဆက်ပြီး ကုန်သွယ်ဖက်များအတွက် ရှင်းလင်းသော စုံစမ်းဆက်သွယ်မှုလမ်းကြောင်း ပေးသည့် ကျွမ်းကျင်သော ကုမ္ပဏီအွန်လိုင်းပုံရိပ်။",
         "packageName": "Hybrid",
         "outcome": "ဝယ်ယူသူများနှင့် အလားအလာရှိသော စီးပွားဖက်များအတွက် ယုံကြည်ရသော ဒစ်ဂျစ်တယ်အကိုးအကား။",
         "addons": [
-          "ချိတ်ဆက်ထားသော အွန်လိုင်းပုံရိပ်"
+          "Google နှင့် လူမှုကွန်ရက် ပရိုဖိုင်များ"
         ],
         "delivered": [
-          "ကုမ္ပဏီပရိုဖိုင် ဝဘ်ဆိုက်",
-          "ထုတ်ကုန်နှင့် ပို့ကုန် အကျဉ်းချုပ်",
-          "ကုန်သွယ်ရေး စုံစမ်းရန် အချက်အလက်"
+          "ကုမ္ပဏီမိတ်ဆက် ဝဘ်ဆိုက်",
+          "မတ်ပဲ အသေးစိတ်အချက်အလက် ပါဝင်သည့် ထုတ်ကုန်စာရင်း",
+          "ပြုပြင်သန့်စင်မှုနှင့် ပို့ကုန်လုပ်ငန်း မိတ်ဆက်",
+          "ဖုန်းနှင့် အီးမေးလ်ဖြင့် ကုန်သွယ်ရေးဆိုင်ရာ မေးမြန်းနိုင်မှု"
         ],
         "image": "/uploads/27248f48390fdbbb53e306e7d52f0fbc10ef6cab-1440x8956.webp",
         "websitePreview": true,
@@ -769,19 +777,20 @@
     },
     {
       "en": {
+        "id": "3",
         "title": "The Peak",
         "type": "Restaurant",
         "summary": "A clear, mobile-first experience from discovering the restaurant to viewing its menu, location, and contact details.",
         "packageName": "Basic Online",
         "outcome": "Essential dining information is easier to browse, update, and act on.",
         "addons": [
-          "Website content planning",
-          "Connected Presence"
+          "Content-editing CMS (not layout)",
+          "Google & social profiles"
         ],
         "delivered": [
-          "Menu-led website",
-          "CMS for regular updates",
-          "Maps and contact flow"
+          "Mobile-friendly restaurant website",
+          "Editable online menu",
+          "Google Maps directions and contact links"
         ],
         "image": "/uploads/8bc220562e6087718c2c6f9911119c382c399c42-1159x583.jpg",
         "websitePreview": true,
@@ -789,19 +798,20 @@
         "url": "https://taunggyihotel-thepeak-website.yetunkhine.workers.dev/thepeak/"
       },
       "my": {
+        "id": "3",
         "title": "The Peak",
         "type": "စားသောက်ဆိုင်",
         "summary": "စားသောက်ဆိုင်ကို ရှာတွေ့ခြင်းမှ မီနူး၊ တည်နေရာနှင့် ဆက်သွယ်ရန်အချက်အလက်များ ကြည့်ရှုခြင်းအထိ မိုဘိုင်းဦးစားပေး အတွေ့အကြုံ။",
         "packageName": "Basic Online",
         "outcome": "အရေးကြီးသော စားသောက်ဆိုင်အချက်အလက်များကို ကြည့်ရှု၊ ပြင်ဆင်နှင့် လုပ်ဆောင်ရန် ပိုမိုလွယ်ကူသည်။",
         "addons": [
-          "ဝဘ်ဆိုက်အကြောင်းအရာ စီစဉ်ခြင်း",
-          "ချိတ်ဆက်ထားသော အွန်လိုင်းပုံရိပ်"
+          "အကြောင်းအရာပြင်ဆင်ရန် CMS (layout မပါ)",
+          "Google နှင့် လူမှုကွန်ရက် ပရိုဖိုင်များ"
         ],
         "delivered": [
-          "မီနူးဦးစားပေး ဝဘ်ဆိုက်",
-          "ပုံမှန်ပြင်ဆင်ရန် CMS",
-          "မြေပုံနှင့် ဆက်သွယ်မှုလမ်းကြောင်း"
+          "ဖုန်းနှင့်ကိုက်ညီသည့် စားသောက်ဆိုင် ဝဘ်ဆိုက်",
+          "ပြင်ဆင်နိုင်သည့် အွန်လိုင်းမီနူး",
+          "Google Maps လမ်းညွှန်နှင့် ဆက်သွယ်ရန် လင့်ခ်များ"
         ],
         "image": "/uploads/8bc220562e6087718c2c6f9911119c382c399c42-1159x583.jpg",
         "websitePreview": true,
@@ -811,19 +821,19 @@
     },
     {
       "en": {
+        "id": "4",
         "title": "Taunggyi Hotel",
         "type": "Hotel",
         "summary": "A welcoming hotel presence that makes accommodation details, location information, and the path to enquire easier to understand.",
         "packageName": "Basic Online",
         "outcome": "A clearer, more consistent journey from discovering the hotel to making contact.",
         "addons": [
-          "Connected Presence",
-          "Website content planning"
+          "Google & social profiles"
         ],
         "delivered": [
-          "Accommodation-led website",
+          "Hotel website with accommodation details",
           "Google Business Profile",
-          "Guest enquiry flow"
+          "Guest enquiry options"
         ],
         "image": "/uploads/88226c6d06525102cc33f9818ee80e7707df7867-1159x583.jpg",
         "websitePreview": true,
@@ -831,19 +841,19 @@
         "url": "https://taunggyihotel-thepeak-website.yetunkhine.workers.dev/"
       },
       "my": {
+        "id": "4",
         "title": "Taunggyi Hotel",
         "type": "ဟိုတယ်",
         "summary": "တည်းခိုခန်းအချက်အလက်၊ တည်နေရာနှင့် စုံစမ်းဆက်သွယ်ရန်လမ်းကြောင်းကို နားလည်ရလွယ်ကူစေသည့် ကြိုဆိုမှုရှိသော ဟိုတယ်အွန်လိုင်းပုံရိပ်။",
         "packageName": "Basic Online",
         "outcome": "ဟိုတယ်ကို ရှာတွေ့ခြင်းမှ ဆက်သွယ်ခြင်းအထိ ပိုမိုရှင်းလင်းပြီး တစ်သမတ်တည်းရှိသော ခရီးစဉ်။",
         "addons": [
-          "ချိတ်ဆက်ထားသော အွန်လိုင်းပုံရိပ်",
-          "ဝဘ်ဆိုက်အကြောင်းအရာ စီစဉ်ခြင်း"
+          "Google နှင့် လူမှုကွန်ရက် ပရိုဖိုင်များ"
         ],
         "delivered": [
-          "တည်းခိုဝန်ဆောင်မှုဦးစားပေး ဝဘ်ဆိုက်",
+          "တည်းခိုဝန်ဆောင်မှု အသေးစိတ်ပါဝင်သည့် ဟိုတယ် ဝဘ်ဆိုက်",
           "Google လုပ်ငန်းပရိုဖိုင်",
-          "ဧည့်သည် စုံစမ်းဆက်သွယ်မှု လမ်းကြောင်း"
+          "ဧည့်သည်များ ဆက်သွယ်မေးမြန်းနိုင်မည့် နည်းလမ်းများ"
         ],
         "image": "/uploads/88226c6d06525102cc33f9818ee80e7707df7867-1159x583.jpg",
         "websitePreview": true,
@@ -2530,8 +2540,8 @@
           "key": "[\"heroBody\"]",
           "label": "Hero Body",
           "kind": "string",
-          "en": "A refined online setup service for businesses that want their website, domain, email, Google presence, analytics, and launch foundation handled with care.",
-          "my": "ဝဘ်ဆိုက်၊ ဒိုမိန်း၊ အီးမေးလ်၊ Google လုပ်ငန်းပရိုဖိုင်၊ အချက်အလက်ဆန်းစစ်မှုနှင့် စတင်မိတ်ဆက်ခြင်းအတွက် လိုအပ်သမျှကို စနစ်တကျ ဂရုတစိုက် တည်ဆောက်ပေးသည့် ဝန်ဆောင်မှုဖြစ်ပါသည်။"
+          "en": "We design websites for businesses across Myanmar and take care of the details, from your domain and business email to your Google Business Profile, analytics, and launch.",
+          "my": "မြန်မာနိုင်ငံတစ်ဝန်းရှိ လုပ်ငန်းများအတွက် ဝဘ်ဆိုက်ဒီဇိုင်း ရေးဆွဲပေးပါသည်။ ဒိုမိန်း၊ လုပ်ငန်းသုံးအီးမေးလ်၊ Google လုပ်ငန်းပရိုဖိုင်၊ ဝဘ်ဆိုက်အသုံးပြုမှု စာရင်းအင်းနှင့် ဝဘ်ဆိုက် စတင်လွှင့်တင်ခြင်းတို့ကိုလည်း တာဝန်ယူ ဆောင်ရွက်ပေးပါသည်။"
         }
       ]
     },
@@ -3669,8 +3679,8 @@
           "key": "[\"Customers see a thriving business. Behind it is a connected online presence built to help them find, trust, and choose it.\"]",
           "label": "Customers see a thriving business. Behind it is a connected online presence built to help them find, trust, and choose it.",
           "kind": "string",
-          "en": "Customers see a thriving business. Behind it is a connected online presence built to help them find, trust, and choose it.",
-          "my": "ဖောက်သည်များ မြင်ရသည်မှာ တိုးတက်နေသော လုပ်ငန်းတစ်ခုဖြစ်ပြီး နောက်ကွယ်တွင် ရှာတွေ့ရန်၊ ယုံကြည်ရန်နှင့် ရွေးချယ်ရန် ကူညီပေးသော ချိတ်ဆက်ထားသည့် အွန်လိုင်းစနစ်ရှိပါသည်။"
+          "en": "Customers see a thriving business. Behind it is an online presence that helps them find, trust, and choose it. Explore our website design packages and pricing for businesses across Myanmar.",
+          "my": "ဖောက်သည်များ မြင်တွေ့ရသည်မှာ တိုးတက်နေသော လုပ်ငန်းတစ်ခုဖြစ်သည်။ နောက်ကွယ်တွင် ထိုလုပ်ငန်းကို ရှာတွေ့ရန်၊ ယုံကြည်ရန်နှင့် ရွေးချယ်ရန် ကူညီပေးသည့် အွန်လိုင်းပုံရိပ် ရှိပါသည်။ မြန်မာနိုင်ငံရှိ လုပ်ငန်းများအတွက် ကျွန်ုပ်တို့၏ ဝဘ်ဆိုက်ဒီဇိုင်း ပက်ကေ့ချ်များနှင့် ဈေးနှုန်းများကို လေ့လာနိုင်ပါသည်။"
         },
         {
           "key": "[\"Part of the LILY & CO. flower shop remains visible as the connected online presence is revealed beside it\"]",

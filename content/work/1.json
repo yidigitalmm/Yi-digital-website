@@ -1,6 +1,7 @@
 {
   "id": "1",
   "order": 0,
+  "hidden": true,
   "image": "/uploads/5a4ff2eee426d464de95b4d1db597ad8d9bc5748-1536x1024.webp",
   "scrollImage": "",
   "websitePreview": false,

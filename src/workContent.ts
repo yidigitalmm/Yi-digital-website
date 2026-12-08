@@ -2,6 +2,7 @@ import { images } from "./content.ts";
 
 export const workItems = [
   {
+    id: "1", hidden: true,
     type: "Procurement Service",
     title: "Customizable",
     summary: "A structured service presence that explains the procurement offer, working process, and route for tailored enquiries.",
@@ -15,6 +16,7 @@ export const workItems = [
     outcome: "A clearer way for prospective customers to understand the service and request support.",
   },
   {
+    id: "2",
     type: "Bean Exporter",
     title: "Sein Htan Pin",
     summary: "A professional company presence that introduces the exporter, communicates its products, and gives trade partners a clear route to enquire.",
@@ -23,11 +25,12 @@ export const workItems = [
     scrollImage: "/images/projects/sein-htan-pin-preview.webp",
     packageName: "Hybrid",
     url: "https://seinhtanpin.com/",
-    addons: ["Connected Presence"],
-    delivered: ["Company profile website", "Product and export overview", "Trade enquiry details"],
+    addons: ["Google & social profiles"],
+    delivered: ["Company profile website", "Product catalog with Black Matpe specifications", "Processing and export overview", "Trade enquiries by phone and email"],
     outcome: "A credible digital reference for buyers and potential business partners.",
   },
   {
+    id: "3",
     type: "Restaurant",
     title: "The Peak",
     summary: "A clear, mobile-first experience from discovering the restaurant to viewing its menu, location, and contact details.",
@@ -36,11 +39,12 @@ export const workItems = [
     scrollImage: "/images/projects/the-peak-preview.webp",
     packageName: "Basic Online",
     url: "https://taunggyihotel-thepeak-website.yetunkhine.workers.dev/thepeak/",
-    addons: ["Website content planning", "Connected Presence"],
-    delivered: ["Menu-led website", "CMS for regular updates", "Maps and contact flow"],
+    addons: ["Content-editing CMS (not layout)", "Google & social profiles"],
+    delivered: ["Mobile-friendly restaurant website", "Editable online menu", "Google Maps directions and contact links"],
     outcome: "Essential dining information is easier to browse, update, and act on.",
   },
   {
+    id: "4",
     type: "Hotel",
     title: "Taunggyi Hotel",
     summary: "A welcoming hotel presence that makes accommodation details, location information, and the path to enquire easier to understand.",
@@ -49,8 +53,8 @@ export const workItems = [
     scrollImage: "/images/projects/taunggyi-hotel-preview.webp",
     packageName: "Basic Online",
     url: "https://taunggyihotel-thepeak-website.yetunkhine.workers.dev/",
-    addons: ["Connected Presence", "Website content planning"],
-    delivered: ["Accommodation-led website", "Google Business Profile", "Guest enquiry flow"],
+    addons: ["Google & social profiles"],
+    delivered: ["Hotel website with accommodation details", "Google Business Profile", "Guest enquiry options"],
     outcome: "A clearer, more consistent journey from discovering the hotel to making contact.",
   },
 ] as const;

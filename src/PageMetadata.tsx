@@ -6,7 +6,7 @@ import { getRouteMetadata } from "./routeMetadata";
 
 export function PageMetadata({ locale }: { locale: Locale }) {
   const { pathname } = useLocation();
-  const { title, description, missing, type, image, imageAlt, canonical } = getRouteMetadata(pathname, locale);
+  const { title, description, missing, type, image, imageAlt, canonical, alternates } = getRouteMetadata(pathname, locale);
 
   useEffect(() => {
     document.title = title;
@@ -30,7 +30,15 @@ export function PageMetadata({ locale }: { locale: Locale }) {
     let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!link) { link = document.createElement("link"); link.rel = "canonical"; document.head.append(link); }
     if (missing) link.remove(); else link.href = canonical;
-  }, [title, description, missing, type, image, imageAlt, canonical]);
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach(link => link.remove());
+    for (const { language, url } of alternates) {
+      const alternate = document.createElement("link");
+      alternate.rel = "alternate";
+      alternate.hreflang = language;
+      alternate.href = url;
+      document.head.append(alternate);
+    }
+  }, [title, description, missing, type, image, imageAlt, canonical, alternates]);
 
   return null;
 }

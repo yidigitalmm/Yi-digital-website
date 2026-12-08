@@ -65,21 +65,28 @@ describe("Yi Digital", () => {
     expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute("content", "index, follow");
   });
 
-  it("uses article metadata and updates it with the language", async () => {
+  it("links to the article in Myanmar", () => {
     window.history.pushState({}, "", "/journal/why-online-presence-matters");
     render(<App />);
-    const englishTitle = document.title;
-    const englishDescription = document.head.querySelector('meta[name="description"]')?.getAttribute("content");
-    expect(englishTitle).toBe("Why online presence matters for local businesses | Yi Digital");
+    expect(document.title).toBe("Why online presence matters for local businesses | Yi Digital");
     expect(document.head.querySelector('meta[property="og:type"]')).toHaveAttribute("content", "article");
-    await userEvent.click(screen.getByRole("button", { name: /switch to Myanmar language/i }));
-    expect(document.title).not.toBe(englishTitle);
-    expect(document.head.querySelector('meta[name="description"]')?.getAttribute("content")).not.toBe(englishDescription);
+    expect(screen.getByRole("link", { name: /switch to Myanmar language/i })).toHaveAttribute("href", "/my/journal/why-online-presence-matters");
+  });
+
+  it("renders Burmese on direct entry and keeps its navigation in Burmese", async () => {
+    window.history.pushState({}, "", "/my/");
+    render(<App />);
+    expect(document.documentElement.lang).toBe("my");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("ရှာတွေ့နိုင်ပါသလား?");
+    await userEvent.click(screen.getByRole("link", { name: "ဝန်ဆောင်မှုများ" }));
+    expect(window.location.pathname).toBe("/my/services");
+    expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute("href", "https://yidigitalmm.com/my/services");
   });
 
   it("renders the selected homepage direction", () => {
     render(<App />);
     expect(screen.getByRole("heading", { name: /can customers find you/i })).toBeInTheDocument();
+    expect(screen.getByText(/we design websites for businesses across myanmar/i)).toBeInTheDocument();
     expect(screen.getByText(/from invisible to unmistakable/i)).toBeInTheDocument();
     expect(screen.getByRole("img", { name: /search results stack up/i })).toBeInTheDocument();
     expect(screen.getByText("Businesses Near Me")).toBeInTheDocument();
@@ -130,14 +137,12 @@ describe("Yi Digital", () => {
     expect(document.documentElement.dataset.theme).toBe("dark");
   });
 
-  it("switches the complete homepage to Myanmar language", async () => {
+  it("renders the complete homepage in Burmese", () => {
+    window.history.pushState({}, "", "/my/");
     render(<App />);
-    const languageSwitcher = screen.getByRole("button", { name: /switch to Myanmar language/i });
-    expect(languageSwitcher).toHaveTextContent("မြန်မာ");
-    await userEvent.click(languageSwitcher);
 
     expect(document.documentElement.lang).toBe("my");
-    expect(screen.getByText("EN", { selector: "button" })).toBeInTheDocument();
+    expect(screen.getByText("EN", { selector: "a" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "သင့်လုပ်ငန်းကို ရှာတွေ့နိုင်ပါသလား?" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "ရှာတွေ့နိုင်စေခြင်း" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "သင့်လုပ်ငန်းအတွက် လိုအပ်သမျှ" })).toBeInTheDocument();
@@ -145,7 +150,7 @@ describe("Yi Digital", () => {
     expect(screen.getByText("© ၂၀၂၆ Yi Digital။ မူပိုင်ခွင့်အားလုံး ရယူထားသည်။")).toBeInTheDocument();
   });
 
-  it("translates every primary page and full journal articles", async () => {
+  it("translates primary pages and full journal articles", () => {
     const cases = [
       ["/services", "အောင်မြင်သောလုပ်ငန်းတစ်ခု၏နောက် ကွယ်တွင်ဘာတွေရှိသလဲ?"],
       ["/our-work", "ဖောက်သည်တစ်ဦးချင်း ရွေးချယ်ခဲ့သည့်အရာနှင့် ရရှိလာသော အကျိုးကျေးဇူး။"],
@@ -155,9 +160,8 @@ describe("Yi Digital", () => {
     ] as const;
 
     for (const [path, heading] of cases) {
-      window.history.pushState({}, "", path);
+      window.history.pushState({}, "", "/my" + path);
       const { unmount } = render(<App />);
-      await userEvent.click(screen.getByRole("button", { name: /switch to Myanmar language/i }));
       expect(screen.getByRole("heading", { name: heading })).toBeInTheDocument();
       unmount();
     }
@@ -201,29 +205,53 @@ describe("Yi Digital", () => {
     expect(screen.getByRole("heading", { name: "Taunggyi Hotel" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "The Peak" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Sein Htan Pin" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Customizable" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Customizable" })).not.toBeInTheDocument();
     const projectCases = screen.getAllByRole("article");
-    expect(within(projectCases[0]).getByRole("heading", { name: "Customizable" })).toBeInTheDocument();
-    expect(within(projectCases[1]).getByRole("heading", { name: "Sein Htan Pin" })).toBeInTheDocument();
-    expect(within(projectCases[1]).getByRole("img", { name: /sein htan pin scrolling website preview/i })).toHaveAttribute("src", projects[1].scrollImage ?? projects[1].image);
-    expect(within(projectCases[1]).getByRole("link", { name: /visit live website/i })).toHaveAttribute("href", "https://seinhtanpin.com/");
-    expect(within(projectCases[2]).getByRole("heading", { name: "The Peak" })).toBeInTheDocument();
-    expect(within(projectCases[2]).getByRole("img", { name: /the peak scrolling website preview/i })).toHaveAttribute("src", projects[2].scrollImage ?? projects[2].image);
-    expect(within(projectCases[2]).getByRole("link", { name: /visit live website/i })).toHaveAttribute("href", "https://taunggyihotel-thepeak-website.yetunkhine.workers.dev/thepeak/");
-    expect(within(projectCases[3]).getByRole("heading", { name: "Taunggyi Hotel" })).toBeInTheDocument();
-    expect(within(projectCases[3]).getByRole("img", { name: /taunggyi hotel scrolling website preview/i })).toHaveAttribute("src", projects[3].scrollImage ?? projects[3].image);
-    expect(within(projectCases[3]).getByRole("link", { name: /visit live website/i })).toHaveAttribute("href", "https://taunggyihotel-thepeak-website.yetunkhine.workers.dev/");
-    expect(screen.getAllByText("Package selected")).toHaveLength(4);
-    expect(screen.getAllByText("Advanced")).toHaveLength(1);
+    expect(within(projectCases[0]).getByRole("heading", { name: "Sein Htan Pin" })).toBeInTheDocument();
+    expect(within(projectCases[0]).getByRole("img", { name: /sein htan pin scrolling website preview/i })).toHaveAttribute("src", projects[0].scrollImage ?? projects[0].image);
+    expect(within(projectCases[0]).getByRole("link", { name: /visit live website/i })).toHaveAttribute("href", "https://seinhtanpin.com/");
+    expect(within(projectCases[1]).getByRole("heading", { name: "The Peak" })).toBeInTheDocument();
+    expect(within(projectCases[1]).getByRole("img", { name: /the peak scrolling website preview/i })).toHaveAttribute("src", projects[1].scrollImage ?? projects[1].image);
+    expect(within(projectCases[1]).getByRole("link", { name: /visit live website/i })).toHaveAttribute("href", "https://taunggyihotel-thepeak-website.yetunkhine.workers.dev/thepeak/");
+    expect(within(projectCases[2]).getByRole("heading", { name: "Taunggyi Hotel" })).toBeInTheDocument();
+    expect(within(projectCases[2]).getByRole("img", { name: /taunggyi hotel scrolling website preview/i })).toHaveAttribute("src", projects[2].scrollImage ?? projects[2].image);
+    expect(within(projectCases[2]).getByRole("link", { name: /visit live website/i })).toHaveAttribute("href", "https://taunggyihotel-thepeak-website.yetunkhine.workers.dev/");
+    expect(screen.getAllByText("Package selected")).toHaveLength(3);
+    expect(screen.queryByText("Advanced")).not.toBeInTheDocument();
     expect(screen.getByText("Hybrid")).toBeInTheDocument();
     expect(screen.getAllByText("Basic Online")).toHaveLength(2);
-    expect(screen.getAllByText("Website content planning")).toHaveLength(3);
+    expect(screen.queryByText("Website content planning")).not.toBeInTheDocument();
+    expect(within(projectCases[0]).getByText("Product catalog with Black Matpe specifications")).toBeInTheDocument();
+    expect(within(projectCases[1]).getByText("Content-editing CMS (not layout)")).toBeInTheDocument();
+    expect(within(projectCases[1]).getByText("Editable online menu")).toBeInTheDocument();
+    expect(within(projectCases[2]).getByText("Google & social profiles")).toBeInTheDocument();
+    expect(within(projectCases[2]).getByText("Guest enquiry options")).toBeInTheDocument();
+  });
+
+  it("keeps the hidden project out of the homepage showcase without shifting client links", () => {
+    render(<App />);
+    expect(screen.queryByRole("button", { name: /view customizable/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /view sein htan pin/i })).toHaveAttribute("href", "https://seinhtanpin.com/");
+    expect(screen.getByRole("link", { name: /view the peak/i })).toHaveAttribute("href", "https://taunggyihotel-thepeak-website.yetunkhine.workers.dev/thepeak/");
+  });
+
+  it("shows the exporter’s homepage hero and project details in the case study", () => {
+    window.history.pushState({}, "", "/our-work/sein-htan-pin");
+    render(<App />);
+    expect(screen.getByRole("img", { name: /sein htan pin homepage hero/i })).toHaveAttribute("src", "/images/projects/sein-htan-pin-hero.webp");
+    expect(screen.getByText(/made black matpe/i)).toBeInTheDocument();
   });
 
   it("renders the agreed USD packages and support terms", () => {
     window.history.pushState({}, "", "/services");
     render(<App />);
     expect(screen.getByRole("heading", { name:/what’s behind a successful business/i })).toBeInTheDocument();
+    expect(screen.getByText(/website design packages and pricing for businesses across myanmar/i)).toBeInTheDocument();
+    const pricingSummary = screen.getByText(/single-page website costs US\$200/i);
+    expect(pricingSummary).toHaveTextContent("US$300");
+    const packageDetails = pricingSummary.closest("details");
+    expect(packageDetails).toContainElement(screen.getByText("Package details"));
+    expect(packageDetails).not.toHaveAttribute("open");
     expect(screen.getByText("US$200")).toBeInTheDocument();
     expect(screen.getByText("US$300")).toBeInTheDocument();
     expect(screen.getByText("Additional section: US$10")).toBeInTheDocument();
@@ -246,11 +274,9 @@ describe("Yi Digital", () => {
     expect(screen.getByRole("combobox", { name: /package interest/i })).toHaveValue("Single-Page Website");
   });
 
-  it("renders the structured Burmese package content", async () => {
-    window.history.pushState({}, "", "/services");
+  it("renders the structured Burmese package content", () => {
+    window.history.pushState({}, "", "/my/services");
     render(<App />);
-
-    await userEvent.click(screen.getByRole("button", { name: /switch to Myanmar language/i }));
 
     expect(screen.getByRole("heading", { name:"အောင်မြင်သောလုပ်ငန်းတစ်ခု၏နောက် ကွယ်တွင်ဘာတွေရှိသလဲ?" })).toBeInTheDocument();
     expect(screen.getByText("ထပ်တိုးအပိုင်း: US$10")).toBeInTheDocument();
@@ -258,16 +284,15 @@ describe("Yi Digital", () => {
 
   });
 
-  it("uses each page's translation for important section headings", async () => {
+  it("uses each page's translation for important section headings", () => {
     const cases = [
       ["/services", "အတူတကွ လုပ်ဆောင်ပုံ။"],
       ["/our-work", "ဖောက်သည်တစ်ဦးချင်း ရွေးချယ်ခဲ့သည့်အရာနှင့် ရရှိလာသော အကျိုးကျေးဇူး။"],
     ] as const;
 
     for (const [path, heading] of cases) {
-      window.history.pushState({}, "", path);
+      window.history.pushState({}, "", "/my" + path);
       const { unmount } = render(<App />);
-      await userEvent.click(screen.getByRole("button", { name: /switch to Myanmar language/i }));
       expect(screen.getByRole("heading", { name: heading })).toBeInTheDocument();
       unmount();
     }

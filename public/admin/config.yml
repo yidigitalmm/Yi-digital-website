@@ -252,6 +252,13 @@
           "hint": "Lower numbers appear first."
         },
         {
+          "name": "hidden",
+          "label": "Hide from Our Work and homepage showcase",
+          "widget": "boolean",
+          "default": false,
+          "required": false
+        },
+        {
           "name": "image",
           "label": "Cover image",
           "widget": "image",

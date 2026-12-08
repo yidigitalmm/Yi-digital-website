@@ -12,13 +12,13 @@
     "packageName": "Basic Online",
     "outcome": "Essential dining information is easier to browse, update, and act on.",
     "addons": [
-      "Website content planning",
-      "Connected Presence"
+      "Content-editing CMS (not layout)",
+      "Google & social profiles"
     ],
     "delivered": [
-      "Menu-led website",
-      "CMS for regular updates",
-      "Maps and contact flow"
+      "Mobile-friendly restaurant website",
+      "Editable online menu",
+      "Google Maps directions and contact links"
     ]
   },
   "my": {
@@ -28,13 +28,13 @@
     "packageName": "Basic Online",
     "outcome": "အရေးကြီးသော စားသောက်ဆိုင်အချက်အလက်များကို ကြည့်ရှု၊ ပြင်ဆင်နှင့် လုပ်ဆောင်ရန် ပိုမိုလွယ်ကူသည်။",
     "addons": [
-      "ဝဘ်ဆိုက်အကြောင်းအရာ စီစဉ်ခြင်း",
-      "ချိတ်ဆက်ထားသော အွန်လိုင်းပုံရိပ်"
+      "အကြောင်းအရာပြင်ဆင်ရန် CMS (layout မပါ)",
+      "Google နှင့် လူမှုကွန်ရက် ပရိုဖိုင်များ"
     ],
     "delivered": [
-      "မီနူးဦးစားပေး ဝဘ်ဆိုက်",
-      "ပုံမှန်ပြင်ဆင်ရန် CMS",
-      "မြေပုံနှင့် ဆက်သွယ်မှုလမ်းကြောင်း"
+      "ဖုန်းနှင့်ကိုက်ညီသည့် စားသောက်ဆိုင် ဝဘ်ဆိုက်",
+      "ပြင်ဆင်နိုင်သည့် အွန်လိုင်းမီနူး",
+      "Google Maps လမ်းညွှန်နှင့် ဆက်သွယ်ရန် လင့်ခ်များ"
     ]
   }
 }
