@@ -1975,8 +1975,8 @@
           "key": "[\"Profile setup US$125 · Digital invitations US$25–75\"]",
           "label": "Profile setup US$125 · Digital invitations US$25–75",
           "kind": "string",
-          "en": "Profile setup US$125 · Digital invitations US$25–75",
-          "my": "ပရိုဖိုင်တည်ဆောက်မှု US$125 · ဒစ်ဂျစ်တယ်ဖိတ်စာ US$25–75"
+          "en": "Profile setup US$125 · Digital invitation + Event Planner US$200",
+          "my": "ပရိုဖိုင်တည်ဆောက်မှု US$125 · ဒစ်ဂျစ်တယ်ဖိတ်စာနှင့် ပွဲစီမံခန့်ခွဲမှုစနစ် US$200"
         },
         {
           "key": "[\"Websites, business systems and digital documents. Choose a starting point; add what you need.\"]",
@@ -3564,15 +3564,15 @@
           "key": "[\"An invitation worth opening.\"]",
           "label": "An invitation worth opening.",
           "kind": "string",
-          "en": "An invitation worth opening.",
-          "my": "ဖွင့်ကြည့်ချင်စရာ ဖိတ်စာ။"
+          "en": "Digital Invitation + Event Planner",
+          "my": "ဒစ်ဂျစ်တယ်ဖိတ်စာနှင့် ပွဲစီမံခန့်ခွဲမှုစနစ်"
         },
         {
           "key": "[\"Digital wedding and corporate invitations, with event information and optional RSVP.\"]",
           "label": "Digital wedding and corporate invitations, with event information and optional RSVP.",
           "kind": "string",
-          "en": "Digital wedding and corporate invitations, with event information and optional RSVP.",
-          "my": "မင်္ဂလာဆောင်နှင့် ကော်ပိုရိတ်ပွဲများအတွက် အချက်အလက်နှင့် ရွေးချယ်နိုင်သော RSVP ပါဝင်သည့် ဒစ်ဂျစ်တယ်ဖိတ်စာ။"
+          "en": "Invite guests to your wedding or corporate event, then manage RSVPs, seating, tasks, budgets and gifts in one place.",
+          "my": "မင်္ဂလာပွဲ သို့မဟုတ် ကုမ္ပဏီပွဲအတွက် ဧည့်သည်များကို ဖိတ်ကြားပြီး တက်ရောက်မည့်သူစာရင်း၊ ထိုင်ခုံနေရာ၊ လုပ်စရာများ၊ အသုံးစရိတ်နှင့် လက်ဆောင်များကို တစ်နေရာတည်းတွင် စီမံနိုင်ပါသည်။"
         },
         {
           "key": "[\"Your website package\"]",
@@ -3620,8 +3620,8 @@
           "key": "[\"US$25–75\"]",
           "label": "US$25–75",
           "kind": "string",
-          "en": "US$25–75",
-          "my": "US$25–75"
+          "en": "US$200",
+          "my": "US$200"
         }
       ]
     },

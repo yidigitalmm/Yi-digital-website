@@ -252,7 +252,8 @@ describe("Yi Digital", () => {
     const packageDetails = pricingSummary.closest("details");
     expect(packageDetails).toContainElement(screen.getByText("Package details"));
     expect(packageDetails).not.toHaveAttribute("open");
-    expect(screen.getByText("US$200")).toBeInTheDocument();
+    expect(screen.getAllByText("US$200")).toHaveLength(2);
+    expect(screen.getByText("Digital Invitation + Event Planner").parentElement).toHaveTextContent("US$200");
     expect(screen.getByText("US$300")).toBeInTheDocument();
     expect(screen.getByText("Additional section: US$10")).toBeInTheDocument();
     expect(screen.getByText("Additional page: US$25")).toBeInTheDocument();
